@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Clearpath | Resume match lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Clearpath home"><span class="brand-mark" aria-hidden="true">c</span><span>clearpath<small>resume match lab</small></span></a>
+      <div class="nav-label">Workspace</div>
+      <nav aria-label="Main navigation"><a class="nav-item active" href="#analyzer"><span class="nav-icon" aria-hidden="true">⌕</span>Resume analysis</a></nav>
+      <div class="sidebar-spacer"></div>
+      <aside class="privacy-note"><strong><span aria-hidden="true">◉</span> Private by design</strong><p>Your resume is analyzed in this browser. Nothing is uploaded or shared with a recruiter.</p></aside>
+    </aside>
+    <main id="analyzer">
+      <div class="topbar"><div class="crumb">Workspace <span aria-hidden="true">/</span> Resume analysis</div><div class="top-actions"><span class="offline-pill"><i class="dot" aria-hidden="true"></i> Offline analysis</span><span class="avatar" aria-label="Guest profile">G</span></div></div>
+      <div class="content">
+        <header class="heading"><div><p class="eyebrow">A clearer next step</p><h1>Resume match lab</h1><p class="subhead">See how your resume reads against a role, then make the next edit count.</p></div><button class="button" id="sampleButton" type="button" title="Load the example resume">↻ &nbsp;Load sample</button></header>
+        <section class="workspace" aria-label="Resume analysis workspace">
+          <section class="panel"><div class="panel-head"><h2>Role &amp; resume</h2><span class="step-tag">01 / Inputs</span></div><div class="form-body">
+            <div class="field-row"><div class="field"><label for="role">Target role</label><input id="role" value="Product Designer" autocomplete="off"></div><div class="field"><label for="experience">Minimum experience (years)</label><input id="experience" type="number" min="0" max="50" value="3"></div></div>
+            <div class="field"><label for="keywords">Must-have keywords</label><input id="keywords" value="Figma, user research, prototyping, accessibility, design systems" autocomplete="off"><p class="small-help">Separate keywords with commas. Add the role's real requirements.</p></div>
+            <div class="field"><label for="qualification">Required qualification <span style="font-weight:500;color:#89938d">(optional)</span></label><input id="qualification" value="Bachelor's degree" autocomplete="off"></div>
+            <div class="field"><label for="resumeText">Resume text</label><textarea id="resumeText" spellcheck="false" aria-describedby="resumeHelp"></textarea><p class="small-help" id="resumeHelp">Paste your resume text or choose a .txt / .docx file. For PDF, paste the extracted text here.</p></div>
+            <div class="field"><label for="fileInput">Resume file</label><div class="upload" id="dropZone"><div class="upload-info"><span class="file-icon" aria-hidden="true">▤</span><div class="upload-copy"><strong id="fileName">No file selected</strong><span id="fileStatus">.txt and .docx text extraction, entirely offline</span></div></div><button class="button compact" id="chooseFile" type="button">Browse</button><input id="fileInput" type="file" accept=".txt,.docx,.pdf,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></div></div>
+            <div class="form-actions"><button class="button primary" id="analyzeButton" type="button">Run resume check <span aria-hidden="true">→</span></button><button class="button" id="clearButton" type="button">Clear</button></div>
+          </div></section>
+          <section class="panel result-panel" aria-live="polite" aria-label="Analysis results"><div class="panel-head"><h2>Match report</h2><span class="step-tag">02 / Results</span></div><div class="result-top"><div class="result-title"><h2 id="resultRole">Product Designer</h2><span id="analysisTime">Sample analysis</span></div></div>
+            <div class="score-area"><div class="score-ring" id="scoreRing" role="img" aria-label="Resume score 76 out of 100"><div class="score-number"><span id="scoreValue">76</span><small>OUT OF 100</small></div></div><div class="score-copy"><span id="scoreStatus" class="status">Good match</span><h3 id="verdict">Worth a closer look</h3><p id="scoreSummary">Strong alignment. Tighten the gaps below before applying.</p></div></div>
+            <div class="match-list" id="matchList"></div><div class="decision" id="decision"><h3 id="decisionTitle">Mock screening outcome · Advance to recruiter review</h3><p id="decisionText">This local practice result is a coaching signal, not a real hiring decision. No application is sent.</p></div>
+          </section>
+        </section>
+        <section class="lower-grid" aria-label="Improvement plan and score guide"><section class="panel section-panel"><div class="section-head"><h2>Your week-by-week improvement plan</h2><span>Practical next steps</span></div><div class="roadmap" id="roadmap"></div></section>
+          <section class="panel section-panel"><div class="section-head"><h2>Score guide</h2><span>Match score</span></div><div class="legend">
+            <div class="legend-row"><span class="legend-label"><i class="legend-dot" aria-hidden="true"></i>Poor resume</span><strong>0–30%</strong></div><div class="legend-row"><span class="legend-label"><i class="legend-dot neutral" aria-hidden="true"></i>Needs review</span><strong>31–39%</strong></div><div class="legend-row"><span class="legend-label"><i class="legend-dot avg" aria-hidden="true"></i>Average resume</span><strong>40–60%</strong></div><div class="legend-row"><span class="legend-label"><i class="legend-dot neutral" aria-hidden="true"></i>Nearly there</span><strong>61–69%</strong></div><div class="legend-row"><span class="legend-label"><i class="legend-dot good" aria-hidden="true"></i>Good resume</span><strong>70–100%</strong></div>
+          </div></section></section>
+        <p class="footer-note">A practice tool, not an actual ATS or recruiter. Scores are heuristic and can miss context, transferable skills, and nontraditional experience. Hiring decisions should always include human review.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
